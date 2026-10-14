@@ -21,7 +21,7 @@ app.use(express.json());
 const getGeminiClient = (customKey?: string) => {
   const apiKey = customKey || process.env.GEMINI_API_KEY;
   // Valid Google AI Studio keys typically start with AIzaSy
-  if (!apiKey || (!apiKey.startsWith('AIzaSy') && apiKey.startsWith('AQ.'))) {
+  if (!apiKey) {
     return null;
   }
   try {
